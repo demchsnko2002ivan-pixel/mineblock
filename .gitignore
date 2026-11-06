@@ -39,3 +39,5 @@ Thumbs.db
 *.log
 *.log
 *.log
+Assets/Materials/MapTexture.renderTexture
+Assets/Materials/MapTexture.renderTexture

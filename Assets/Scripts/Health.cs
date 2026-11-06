@@ -18,6 +18,7 @@ public class Health : MonoBehaviour
     public virtual void TakeDamage(int damage)
     {
         curHealth -= damage;
+        curHealth = Mathf.Clamp(curHealth, 0, maxHealth);
         Debug.Log(curHealth.ToString());
         if (curHealth <= 0 && !death)
         {

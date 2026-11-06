@@ -17,7 +17,7 @@ GameObject:
   - component: {fileID: 6448241223152695935}
   m_Layer: 0
   m_Name: Campfire
-  m_TagString: Untagged
+  m_TagString: Fire
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 4294967295
@@ -145,6 +145,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Campfire
   FireParticle: {fileID: 6676920228166330723}
+  CookRadius: 1
 --- !u!114 &6448241223152695935
 MonoBehaviour:
   m_ObjectHideFlags: 0

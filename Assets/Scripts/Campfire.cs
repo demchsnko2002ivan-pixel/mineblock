@@ -7,6 +7,7 @@ public class Campfire : InteractiveObject
     public GameObject FireParticle;
 
     public float CookRadius = 1f;
+    [SerializeField] int damage = 5;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -41,7 +42,7 @@ public class Campfire : InteractiveObject
 
             if(hit.CompareTag("Player"))
             {
-                Debug.Log("DamagePlayer");
+                hit.gameObject.GetComponent<PlayerHealth>().TakeDamage(damage);
             }
         }
     }

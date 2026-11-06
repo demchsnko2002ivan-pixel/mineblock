@@ -1,4 +1,6 @@
+using OpenCover.Framework.Model;
 using System.Collections.Generic;
+using System.Collections;
 using UnityEngine;
 
 public class DepositHealth : Health
@@ -36,12 +38,18 @@ public class DepositHealth : Health
             }
         }
     }
+    IEnumerator DelayDestroy()
+    {
+        yield return new WaitForSeconds(1f);
+        Destroy(gameObject);
+    }
     public override void Death()
     {
         Instantiate(breakParticle, transform.position, Quaternion.identity);
         base.Death();
         int dropCount = Random.Range(3, 7);
         Drop(dropCount);
+        StartCoroutine(DelayDestroy());
     }
     void Drop(int amount)
     {
@@ -56,7 +64,6 @@ public class DepositHealth : Health
                 }
             }
         }
-        Destroy(gameObject);
     }
     private void Drop(GameObject drop)
     {

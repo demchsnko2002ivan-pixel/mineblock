@@ -38,7 +38,6 @@ public class TreeHealth : Health
     }
     IEnumerator DeathDelay()
     {
-
         GameObject _penyok = Instantiate(penyok, transform.position, Quaternion.identity);
         _penyok.transform.localEulerAngles = transform.localEulerAngles;
         //_penyok.transform.SetParent(transform.parent);
