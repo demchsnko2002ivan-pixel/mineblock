@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using static Unity.Burst.Intrinsics.Arm;
 
 public class ItemController : MonoBehaviour
 {
@@ -69,6 +70,23 @@ public class ItemController : MonoBehaviour
             if (itemStack != null)
             {
                 itemStack.text = "" + container.count;
+            }
+        }
+    }
+
+
+    public void Consume()
+    {
+        //Check if item can be consumed
+        if(item.consumable)
+        {
+            if(item.effect==ItemEffect.RestoreHealth)
+            {
+                //
+                Debug.Log("Restore Health to player");
+
+                InventoryManager.Instance.RemoveContainer(container);
+                Destroy(gameObject);
             }
         }
     }

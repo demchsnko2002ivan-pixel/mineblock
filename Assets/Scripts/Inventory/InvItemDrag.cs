@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class InvItemDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
+public class InvItemDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler , IPointerDownHandler
 {
     private Canvas canvas;
     private RectTransform rectTransform;
@@ -75,6 +75,27 @@ public class InvItemDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndD
                 }
             }
             GetComponent<ItemController>().DropItem();
+        }
+    }
+
+    public void OnPointerDown(PointerEventData eventData)
+    {
+        // Check if the right mouse button was pressed
+        if (eventData.button == PointerEventData.InputButton.Right)
+        {
+            Debug.Log("Right mouse button clicked on: " + gameObject.name);
+
+             ItemController ic =  GetComponent<ItemController>();
+            // Your custom right-click logic goes here
+            if (ic != null)
+            {
+                if (ic.item != null)
+                {
+                    Debug.Log("Consume item: " + ic.item.itemName);
+                    //send Consume to ItemController 
+                    ic.Consume();
+                }
+            }
         }
     }
 

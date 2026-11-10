@@ -339,7 +339,7 @@ MonoBehaviour:
   maxHealth: 100
   gatherable: 0
   penyok: {fileID: 7098389285256826050, guid: fb070a2d31206d9499ecc8a77be0ebf0, type: 3}
-  logs: {fileID: 4229482626239285432, guid: e784a5a71236c7345aa3fd939e5aeab0, type: 3}
+  logs: {fileID: 4229482626239285432, guid: 796b68887aa49e34fa4f52c63d7a077f, type: 3}
   particle: {fileID: 6982263153641847612, guid: b16e3708168b06a42b97a0e4acd5b036, type: 3}
   breakParticle: {fileID: 6982263153641847612, guid: d30433ba12ec8184691e02983237153d, type: 3}
 --- !u!54 &3787897920411683878

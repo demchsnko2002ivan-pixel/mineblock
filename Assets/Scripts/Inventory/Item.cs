@@ -9,4 +9,12 @@ public class Item : ScriptableObject
     public Sprite icon;
     public GameObject prefab;
     public int stack;
+    public bool consumable;
+    public ItemEffect effect;
+}
+
+public enum ItemEffect
+{
+    RestoreHealth,
+    Poison
 }

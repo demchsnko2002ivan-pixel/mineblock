@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-public class Slot : MonoBehaviour, IDropHandler
+public class Slot : MonoBehaviour, IDropHandler 
 {
     public Item item;
     public GameObject currentTool;
@@ -19,6 +19,9 @@ public class Slot : MonoBehaviour, IDropHandler
             return ic;
         }
     }
+
+
+
 
     public void OnDrop(PointerEventData eventData)
     {

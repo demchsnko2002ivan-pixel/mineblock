@@ -18,3 +18,5 @@ MonoBehaviour:
   icon: {fileID: 21300000, guid: 2636b577393156f4d8a40f70c309b727, type: 3}
   prefab: {fileID: 6840478870004302368, guid: 53f1ca76e07ae2b499c84dd34218d3ff, type: 3}
   stack: 1
+  consumable: 1
+  effect: 0
