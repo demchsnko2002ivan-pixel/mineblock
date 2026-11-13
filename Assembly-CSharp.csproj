@@ -64,7 +64,6 @@
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_TextEventHandler.cs" />
     <Compile Include="Assets\Imports\LPEnvirement\Lowpoly_Demos\Environment_Free\Helpers\PT_MouseLook.cs" />
     <Compile Include="Assets\Scripts\Inventory\CraftRecipe.cs" />
-    <Compile Include="Assets\Scripts\MapPreview.cs" />
     <Compile Include="Assets\Scripts\Inventory\ItemController.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\EnvMapAnimator.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_TextSelector_A.cs" />
@@ -110,6 +109,7 @@
     <Compile Include="Assets\Scripts\Food.cs" />
     <Compile Include="Assets\Scripts\InteractiveObject.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\VertexShakeA.cs" />
+    <Compile Include="Assets\Scripts\PostProcessController.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\Benchmark01_UGUI.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\SimpleScript.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\Benchmark04.cs" />
@@ -127,15 +127,17 @@
     <Compile Include="Assets\Imports\Hits Effects FREE\Scene Demo\Script\Prefab Manager.cs" />
     <Compile Include="Assets\Scripts\Health.cs" />
     <Compile Include="Assets\Scripts\Data\MeshSettings.cs" />
+    <Compile Include="Assets\Scripts\UI\Map.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\CameraController.cs" />
     <Compile Include="Assets\Kevin Iglesias\Human Animations\Scripts\SpineProxy.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\Benchmark03.cs" />
     <Compile Include="Assets\Imports\LPAnimals\LOW POLY CUBIC - Goat and Sheep Pack\scripts\AnimationController.cs" />
+    <Compile Include="Assets\Scripts\UI\MapPreview.cs" />
     <Compile Include="Assets\Scripts\Inventory\InvItemDrag.cs" />
     <Compile Include="Assets\Scripts\ThreadedDataRequester.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\DropdownSample.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\VertexColorCycler.cs" />
-    <Compile Include="Assets\Scripts\Map.cs" />
+    <Compile Include="Assets\Scripts\Player\PlayerHealth.cs" />
     <Compile Include="Assets\Scripts\Data\TextureData.cs" />
     <Compile Include="Assets\Scripts\Ragdoll.cs" />
     <Compile Include="Assets\Scripts\Inventory\InventoryManager.cs" />
@@ -145,13 +147,14 @@
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TeleType.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_TextEventCheck.cs" />
     <Compile Include="Assets\Scripts\Inventory\Tool.cs" />
+    <Compile Include="Assets\Scripts\UI\InterfaceController.cs" />
     <Compile Include="Assets\Scripts\AnimalHealth.cs" />
     <Compile Include="Assets\Scripts\AutoDestroy.cs" />
     <Compile Include="Assets\Scripts\DepositHealth.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TextMeshProFloatingText.cs" />
     <Compile Include="Assets\Scripts\Inventory\InvControler.cs" />
+    <Compile Include="Assets\Scripts\UI\MinimapController.cs" />
     <Compile Include="Assets\Imports\LPEnvirement\Lowpoly_Demos\Environment_Free\Helpers\PT_PlayerMovement.cs" />
-    <Compile Include="Assets\Scripts\MinimapController.cs" />
     <Compile Include="Assets\Scripts\AnimalAI.cs" />
   </ItemGroup>
   <ItemGroup>
