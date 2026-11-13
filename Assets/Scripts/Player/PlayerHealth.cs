@@ -3,11 +3,21 @@ using UnityEngine;
 
 public class PlayerHealth : Health
 {
+    public static PlayerHealth Instance;
     [SerializeField] int recovery = 1;
     [SerializeField] float recoveryTime = 6f;
     [SerializeField] GameObject globalVolume;
     private float lastDamageTime;
     public static event Action<float> OnHealthUpdated;
+    private void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        Instance = this;
+    }
     private void Start()
     {
         base.Start();
@@ -35,6 +45,15 @@ public class PlayerHealth : Health
         if (curHealth > maxHealth / 2)
         {
             PostProcessController.Instance.SetVignetteState(false);
+        }
+        UpdateHealthUI();
+    }
+    public void AddHealth(int addedHealth)
+    {
+        curHealth += addedHealth;
+        if (curHealth > maxHealth)
+        {
+            curHealth = maxHealth;
         }
         UpdateHealthUI();
     }

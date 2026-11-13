@@ -82,9 +82,8 @@ public class ItemController : MonoBehaviour
         {
             if(item.effect==ItemEffect.RestoreHealth)
             {
-                //
                 Debug.Log("Restore Health to player");
-
+                PlayerHealth.Instance.AddHealth(25);
                 InventoryManager.Instance.RemoveContainer(container);
                 Destroy(gameObject);
             }
