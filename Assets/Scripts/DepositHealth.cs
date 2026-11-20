@@ -21,6 +21,23 @@ public class DepositHealth : Health
     {
 
     }
+
+    protected override void Start()
+    {
+        base.Start();
+        if(droppedItem==null)
+        {
+            Debug.LogError("No Dropped Item Assigned");
+        }
+
+        foreach(ObjectData data in objectDataList)
+        {
+            if(data.DropObject==null)
+            {
+                Debug.LogError("No Dropped Item Assigned in List");
+            }
+        }
+    }
     private void OnTriggerEnter(Collider other)
     {
         // Example: Check if the object entering has the "Player" tag

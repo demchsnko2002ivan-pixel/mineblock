@@ -41,3 +41,6 @@ Thumbs.db
 *.log
 Assets/Materials/MapTexture.renderTexture
 Assets/Materials/MapTexture.renderTexture
+*.slnx
+*.csproj
+*.csproj
