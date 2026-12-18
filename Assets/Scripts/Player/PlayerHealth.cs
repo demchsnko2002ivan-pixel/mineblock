@@ -66,7 +66,6 @@ public class PlayerHealth : Health
         {
             PostProcessController.Instance.SetVignetteState(true);
         }
-        
     }
     public void OnTriggerStay(Collider other)
     {

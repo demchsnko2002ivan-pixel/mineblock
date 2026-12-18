@@ -14,6 +14,8 @@ public class WorldGeneration : MonoBehaviour
     private float spawnRadius = 100f;
     [SerializeField]
     private int spawnCount = 10;
+    [SerializeField]
+    private Color gizmosColor = Color.green;
     private bool readyToRebake = false;
     private void Awake()
     {
@@ -62,6 +64,14 @@ public class WorldGeneration : MonoBehaviour
         }
         return true;
     }
+    private void OnDrawGizmosSelected()
+    {
+        Gizmos.color = gizmosColor; Gizmos.DrawWireSphere(transform.position, spawnRadius);
+    }
+    public virtual void Initialize(GameObject gb)
+    {
+
+    }
     void SpawnObject()
     {
         Vector3 randomPoint;
@@ -71,6 +81,7 @@ public class WorldGeneration : MonoBehaviour
             GameObject obj = Instantiate(prefabs[Random.Range(0, prefabs.Count)], randomPoint, Quaternion.identity);
             obj.transform.rotation = Quaternion.Euler(0f, randomAngle, 0f);
             obj.transform.SetParent(transform);
+            Initialize(obj);
         }
     }
 }

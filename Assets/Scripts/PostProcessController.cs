@@ -38,7 +38,7 @@ public class PostProcessController : MonoBehaviour
         {
             if (targetVolume.profile.TryGet(out vignette))
             {
-                Debug.Log("Vignette component found successfully!");
+                //Debug.Log("Vignette component found successfully!");
             }
 
             //if (targetVolume.profile.TryGet(out bloom))

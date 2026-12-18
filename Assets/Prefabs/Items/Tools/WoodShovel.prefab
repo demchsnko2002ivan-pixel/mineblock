@@ -52,13 +52,14 @@ MonoBehaviour:
   referenceRight: {fileID: 999336005000705835}
   referenceLeft: {fileID: 0}
   holdingType: 0
-  damage: 0
+  damage: 1
   handPosition: {x: 0.26338613, y: 0.55436784, z: 0.008143902}
   handRotation: {x: 352.71008, y: 86.34134, z: 201.86208}
   throwable: 0
   canGather: 0
-  contactOffset: {x: 0, y: -0.9, z: 0}
-  contactRadius: 0.15
+  contactOffset: {x: 0, y: -0.82, z: 0}
+  contactRadius: 0.35
+  canDamage: 1
 --- !u!65 &1191256977346105703
 BoxCollider:
   m_ObjectHideFlags: 0
