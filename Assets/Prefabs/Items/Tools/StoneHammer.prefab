@@ -42,6 +42,7 @@ GameObject:
   - component: {fileID: 2152625012463596822}
   - component: {fileID: 1563367880923404986}
   - component: {fileID: 6800285052917851740}
+  - component: {fileID: 4356044941930232707}
   - component: {fileID: 864862965119526742}
   - component: {fileID: 8256334219787640818}
   m_Layer: 0
@@ -83,13 +84,13 @@ MonoBehaviour:
   referenceRight: {fileID: 3773124383706135532}
   referenceLeft: {fileID: 0}
   holdingType: 0
-  damage: 20
+  damage: 3
   handPosition: {x: 0.252, y: 1.049, z: -0.013}
   handRotation: {x: 331.78403, y: 72.27, z: 38.28}
   throwable: 0
   canGather: 6
   contactOffset: {x: -0.005, y: 0.4, z: 0}
-  contactRadius: 0.1
+  contactRadius: 0.2
   canDamage: 1
 --- !u!65 &6800285052917851740
 BoxCollider:
@@ -110,8 +111,29 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.1529026, y: 0.5056765, z: 0.0681839}
-  m_Center: {x: -0.0050439835, y: 0.18542206, z: -0.007930756}
+  m_Size: {x: 0.1529026, y: 0.431714, z: 0.0681839}
+  m_Center: {x: -0.0050439835, y: 0.14844042, z: -0.007930755}
+--- !u!65 &4356044941930232707
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4922789418643284597}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.35173497, y: 0.1964308, z: 0.16442303}
+  m_Center: {x: -0.011305339, y: 0.40177864, z: 0.00031739526}
 --- !u!54 &864862965119526742
 Rigidbody:
   m_ObjectHideFlags: 0

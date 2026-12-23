@@ -152,8 +152,6 @@ public class InventoryManager : MonoBehaviour
             itemController.AddItem(item);
             itemController.SetContainer(container);
 
-            Debug.Log(item.itemName + " " + container.count);
-
             var slot = GetEmptySlot();
             if (slot != null)
             {

@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 979b74dc6d5de6b4eb16dfbf082b45a8, type: 3}
+  m_Name: GoblinsSword
+  m_EditorClassIdentifier: Assembly-CSharp::Item
+  id: 15
+  itemName: Goblin's Sword
+  value: 0
+  icon: {fileID: 21300000, guid: 8e4dcb03af28ed444a31cf7fd924f487, type: 3}
+  prefab: {fileID: 2206654872710463294, guid: d9553a2f2b8d7d34e9eb0afca129fc55, type: 3}
+  stack: 0
+  consumable: 0
+  effect: 0

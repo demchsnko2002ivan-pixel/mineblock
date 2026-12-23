@@ -51,19 +51,15 @@ public class Tool : MonoBehaviour
     private void Attack()
     {
         canDamage = true;
-        //Collider[] colliders = Physics.OverlapSphere(transform.TransformPoint(contactOffset), contactRadius);
-        //foreach (Collider collider in colliders)
-        //{
-        //    if (collider.CompareTag("Gatherable"))
-        //    {
-        //        Health health = collider.GetComponent<Health>();
-        //        if (health.gatherable.HasFlag(canGather))
-        //        {
-        //            health.TakeDamage(damage);
-        //            Debug.Log("Hit");
-        //        }
-        //    }
-        //}
+        Collider[] colliders = Physics.OverlapSphere(transform.TransformPoint(contactOffset), contactRadius);
+        foreach (Collider collider in colliders)
+        {
+            if (collider.CompareTag("Enemy"))
+            {
+                EnemyHealth health = collider.GetComponent<EnemyHealth>();
+                health.TakeDamage(damage);
+            }
+        }
     }
     private void OnDrawGizmosSelected()
     {
