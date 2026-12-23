@@ -3,11 +3,14 @@ Shader"Custom/URP/OutlineXRay"
     Properties
     {
         _OutlineColor ("Visible Outline Color", Color) = (0, 0, 0, 1)
-        _OccludedColor ("Occluded (On-Top) Color", Color) = (1, 0.4, 0, 0.65)
-        _OutlineWidth ("Outline Width", Range(0, 0.1)) = 0.015
-        [Toggle] _UseSmoothNormals ("Use Smooth Normals (Vertex Color)", Float) = 0
-        [Toggle] _ScaleWithDistance ("Scale With Camera Distance", Float) = 0
-        [Toggle] _DrawOverSelf ("Draw Occluded Pass Over Own Mesh", Float) = 0
+        _OccludedColor ("Occluded (On-Top) Color", Color) = (1, 0.4, 0, 0.85)
+        _OutlineWidth ("Outline Width", Range(0, 0.015)) = 0.0025
+        _XRayWidthScale ("X-Ray Width Multiplier", Range(0.5, 1.5)) = 1.0
+        _DepthBias ("Depth Bias (Clip Z)", Range(-0.005, 0.005)) = -0.0002
+
+        [Toggle(_USESMOOTHNORMALS_ON)] _UseSmoothNormals ("Use Smooth Normals (Vertex Color)", Float) = 0
+        [Toggle(_CLIPSPACE_OUTLINE_ON)] _ClipSpaceOutline ("Screen-Consistent Width", Float) = 1
+        [Toggle(_DRAWOVERSELF_ON)] _DrawOverSelf ("Draw Occluded Pass Over Own Mesh", Float) = 0
     }
 
     SubShader
@@ -15,11 +18,69 @@ Shader"Custom/URP/OutlineXRay"
         Tags
         {
             "RenderType" = "Transparent"
-            "Queue" = "Overlay"
+            "Queue" = "Transparent+100"
             "RenderPipeline" = "UniversalPipeline"
         }
 
-        // Pass 1: Normal visible outline (respects depth)
+HLSLINCLUDE
+#include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+
+        CBUFFER_START(UnityPerMaterial)
+
+half4 _OutlineColor;
+half4 _OccludedColor;
+float _OutlineWidth;
+float _XRayWidthScale;
+float _DepthBias;
+        CBUFFER_END
+
+struct Attributes
+{
+    float4 positionOS : POSITION;
+    float3 normalOS : NORMAL;
+    float4 color : COLOR;
+};
+
+float3 GetOutlineNormalOS(Attributes input)
+{
+#if defined(_USESMOOTHNORMALS_ON)
+                float3 n = input.color.rgb * 2.0 - 1.0;
+                return length(n) > 1e-4 ? normalize(n) : normalize(input.normalOS);
+#else
+    return normalize(input.normalOS);
+#endif
+}
+
+float4 ExtrudeClipPos(Attributes input, float widthMultiplier)
+{
+    float3 normalOS = GetOutlineNormalOS(input);
+    float width = _OutlineWidth * widthMultiplier;
+
+#if defined(_CLIPSPACE_OUTLINE_ON)
+                VertexPositionInputs posInputs = GetVertexPositionInputs(input.positionOS.xyz);
+                float3 normalWS = TransformObjectToWorldNormal(normalOS);
+                float3 normalVS = TransformWorldToViewDir(normalWS);
+
+                float2 clipNormal = TransformWViewToHClip(normalVS).xy;
+                float len = length(clipNormal);
+                clipNormal = len > 1e-4 ? (clipNormal / max(len, 0.35)) : float2(0, 0);
+
+                float aspect = _ScreenParams.y / max(_ScreenParams.x, 1.0);
+                clipNormal.x *= aspect;
+
+                float4 posCS = posInputs.positionCS;
+                posCS.xy += clipNormal * width * posCS.w;
+                posCS.z += _DepthBias * posCS.w;
+                return posCS;
+#else
+    float3 extrudedOS = input.positionOS.xyz + normalOS * width;
+    float4 posCS = TransformObjectToHClip(extrudedOS);
+    posCS.z += _DepthBias * posCS.w;
+    return posCS;
+#endif
+}
+        ENDHLSL
+
         Pass
         {
 Name"OutlineVisible"
@@ -29,7 +90,7 @@ Name"OutlineVisible"
 
 Cull Front
 
-ZWrite On
+ZWrite Off
 
 ZTest LEqual
 
@@ -42,16 +103,7 @@ OneMinusSrcAlpha
             #pragma multi_compile_fog
 
             #pragma shader_feature_local _USESMOOTHNORMALS_ON
-            #pragma shader_feature_local _SCALEWITHDISTANCE_ON
-
-#include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
-
-struct Attributes
-{
-    float4 positionOS : POSITION;
-    float3 normalOS : NORMAL;
-    float4 color : COLOR;
-};
+            #pragma shader_feature_local _CLIPSPACE_OUTLINE_ON
 
 struct Varyings
 {
@@ -59,41 +111,10 @@ struct Varyings
     float fogCoord : TEXCOORD0;
 };
 
-            CBUFFER_START(UnityPerMaterial)
-half4 _OutlineColor;
-half4 _OccludedColor;
-float _OutlineWidth;
-            CBUFFER_END
-
-float4 ExtrudeOutline(Attributes input)
-{
-#if defined(_USESMOOTHNORMALS_ON)
-                    float3 normal = input.color.rgb * 2.0 - 1.0;
-#else
-    float3 normal = input.normalOS;
-#endif
-
-    float3 positionOS = input.positionOS.xyz;
-
-#if defined(_SCALEWITHDISTANCE_ON)
-                    float4 positionCS = TransformObjectToHClip(positionOS);
-                    float3 normalVS = TransformWorldToViewDir(TransformObjectToWorldNormal(normal));
-                    float2 normalCS = normalize(mul((float2x2)UNITY_MATRIX_P, normalVS.xy));
-
-                    float2 offset = normalCS * _OutlineWidth * positionCS.w;
-                    offset.x *= (_ScreenParams.y / _ScreenParams.x);
-                    positionCS.xy += offset * 0.1;
-                    return positionCS;
-#else
-    positionOS += normalize(normal) * _OutlineWidth;
-    return TransformObjectToHClip(positionOS);
-#endif
-}
-
 Varyings vert(Attributes input)
 {
     Varyings output;
-    output.positionCS = ExtrudeOutline(input);
+    output.positionCS = ExtrudeClipPos(input, 1.0);
     output.fogCoord = ComputeFogFactor(output.positionCS.z);
     return output;
 }
@@ -107,7 +128,6 @@ half4 frag(Varyings input) : SV_Target
             ENDHLSL
         }
 
-        // Pass 2: Occluded / X-ray outline (renders on top of other objects)
         Pass
         {
 Name"OutlineOccluded"
@@ -129,59 +149,24 @@ OneMinusSrcAlpha
             #pragma fragment frag
 
             #pragma shader_feature_local _USESMOOTHNORMALS_ON
-            #pragma shader_feature_local _SCALEWITHDISTANCE_ON
-
-#include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
-
-struct Attributes
-{
-    float4 positionOS : POSITION;
-    float3 normalOS : NORMAL;
-    float4 color : COLOR;
-};
+            #pragma shader_feature_local _CLIPSPACE_OUTLINE_ON
+            #pragma shader_feature_local _DRAWOVERSELF_ON
 
 struct Varyings
 {
     float4 positionCS : SV_POSITION;
 };
 
-            CBUFFER_START(UnityPerMaterial)
-half4 _OutlineColor;
-half4 _OccludedColor;
-float _OutlineWidth;
-CBUFFER_END
+Varyings vert(Attributes input)
+{
+    Varyings output;
+    output.positionCS = ExtrudeClipPos(input, _XRayWidthScale);
 
-            Varyings vert(
-Attributes input)
-            {
-Varyings output;
-
-#if defined(_USESMOOTHNORMALS_ON)
-                    float3 normal = input.color.rgb * 2.0 - 1.0;
-#else
-float3 normal = input.normalOS;
+#if defined(_DRAWOVERSELF_ON)
+                    output.positionCS.z -= 0.0005 * output.positionCS.w;
 #endif
-
-float3 positionOS = input.positionOS.xyz;
-
-                #if defined(_SCALEWITHDISTANCE_ON)
-                    float4 positionCS = TransformObjectToHClip(positionOS);
-                    float3 normalVS = TransformWorldToViewDir(TransformObjectToWorldNormal(normal));
-                    float2 normalCS = normalize(mul((float2x2)UNITY_MATRIX_P, normalVS.xy));
-
-                    float2 offset = normalCS * _OutlineWidth * positionCS.w;
-                    offset.x *= (_ScreenParams.y / _ScreenParams.x);
-                    positionCS.xy += offset * 0.1;
-                    output.positionCS = positionCS;
-                #else
-                    positionOS += normalize(normal) *
-_OutlineWidth;
-                    output.positionCS = TransformObjectToHClip(positionOS);
-                #endif
-
-                return
-output;
-            }
+    return output;
+}
 
 half4 frag(Varyings input) : SV_Target
 {

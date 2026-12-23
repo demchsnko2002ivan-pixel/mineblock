@@ -266,6 +266,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -6623798264165332050, guid: 2f8493f7e5ef50041a8b07514936109a, type: 3}
+      propertyPath: m_Mass
+      value: 1.58
+      objectReference: {fileID: 0}
+    - target: {fileID: 31718447998784673, guid: 2f8493f7e5ef50041a8b07514936109a, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 31718447998784673, guid: 2f8493f7e5ef50041a8b07514936109a, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0f01345327600c74eae1ea9dae6c8fc3, type: 2}
     - target: {fileID: 3620098201178672556, guid: 2f8493f7e5ef50041a8b07514936109a, type: 3}
       propertyPath: m_LocalPosition.x
       value: 29.638
@@ -5165,7 +5177,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 320601225}
   m_Direction: 2
   m_Value: 0
-  m_Size: 0.99999666
+  m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -8939,7 +8951,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0.0009534654}
+  m_AnchoredPosition: {x: 0, y: 0.0009714018}
   m_SizeDelta: {x: 0, y: 300}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &2062217352
@@ -9348,10 +9360,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: GoblinsSword
       objectReference: {fileID: 0}
-    - target: {fileID: 2206654872710463294, guid: d9553a2f2b8d7d34e9eb0afca129fc55, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -9409,6 +9417,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: StoneAxe
       objectReference: {fileID: 0}
+    - target: {fileID: 6988583709630352208, guid: d54a024697afae040927a0bba010b074, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6988583709630352208, guid: d54a024697afae040927a0bba010b074, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0f01345327600c74eae1ea9dae6c8fc3, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
