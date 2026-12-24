@@ -10,13 +10,13 @@ public class HealthBar : MonoBehaviour
 
     float finalValue;
 
-    Image image;
+    [SerializeField] Image image;
     Text text;
     FollowCameraRotation followCameraRotation;
 
     private void Awake()
     {
-        image = GetComponentInChildren<Image>();
+       // image = GetComponentInChildren<Image>();
         text = GetComponentInChildren<Text>();
         followCameraRotation = GetComponent<FollowCameraRotation>();
     }
